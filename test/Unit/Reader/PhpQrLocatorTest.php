@@ -49,7 +49,6 @@ final class PhpQrLocatorTest extends TestCase
         ob_start();
         imagepng($img);
         $imageData = ob_get_clean();
-        imagedestroy($img);
 
         $locator = new PhpQrLocator();
         $this->assertSame([], $locator->locateQr($imageData));
@@ -136,7 +135,6 @@ final class PhpQrLocatorTest extends TestCase
         ob_start();
         imagepng($img);
         $imageData = ob_get_clean();
-        imagedestroy($img);
 
         return $imageData;
     }

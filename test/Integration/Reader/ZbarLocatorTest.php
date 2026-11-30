@@ -83,7 +83,6 @@ final class ZbarLocatorTest extends TestCase
         ob_start();
         imagepng($img);
         $imageData = ob_get_clean();
-        imagedestroy($img);
 
         $locator = new ZbarLocator($this->zbarBinary);
         $this->assertSame([], $locator->locate($imageData));
@@ -97,7 +96,6 @@ final class ZbarLocatorTest extends TestCase
         ob_start();
         imagepng($img);
         $imageData = ob_get_clean();
-        imagedestroy($img);
 
         $locator = new ZbarLocator($this->zbarBinary);
         $this->assertSame([], $locator->locateQr($imageData));

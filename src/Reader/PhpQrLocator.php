@@ -103,7 +103,6 @@ final class PhpQrLocator implements QrLocatorInterface
             $pixels[] = $row;
         }
 
-        imagedestroy($gd);
         return [$pixels, $width, $height];
     }
 
